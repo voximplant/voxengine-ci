@@ -1,8 +1,8 @@
-import { APIErrorCode } from '@voximplant/apiclient-nodejs/dist/Enums';
 import { ScenarioInfo } from '@voximplant/apiclient-nodejs/dist/Structures';
 import { BindScenarioRequest } from '@voximplant/apiclient-nodejs/dist/Interfaces';
 
 import { VoximplantContext } from '../contexts/voximplant.context';
+import { APIErrorCode } from '../types/api-error-code';
 import { isApiErrorResponse } from '../types/api-error-response.type';
 import { LogMessageGeneratorFactory } from '../../utils/log-message-generator';
 

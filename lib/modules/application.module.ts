@@ -412,16 +412,10 @@ export class ApplicationModule {
     };
     const unbindScenarioRequest = {
       scenarioId: existingRule.scenarios
-        // TODO: Nodejs mapper error (snake_case to camelCase)
-        // @ts-expect-error: Nodejs mapper error (snake_case to camelCase)
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-        .map(({ scenario_id }) => scenario_id)
+        .map(({ scenarioId }) => scenarioId)
         .filter((scenarioId) => !uploadedScenariosIds.includes(scenarioId)),
       scenarioName: existingRule.scenarios
-        // TODO: Nodejs mapper error (snake_case to camelCase)
-        // @ts-expect-error: Nodejs mapper error (snake_case to camelCase)
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-        .map(({ scenario_name }) => scenario_name)
+        .map(({ scenarioName }) => scenarioName)
         .filter(
           (scenarioName) => !uploadedScenariosNames.includes(scenarioName),
         )
@@ -535,10 +529,7 @@ export class ApplicationModule {
         }
         const scenariosChanged =
           existingRule?.scenarios
-            // TODO: Nodejs mapper error (snake_case to camelCase)
-            // @ts-expect-error: Nodejs mapper error (snake_case to camelCase)
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-            .map((scenario) => scenario.scenario_name)
+            .map((scenario) => scenario.scenarioName)
             .toString() !== scenarios.toString();
         if (existingRule && scenariosChanged) {
           await this.bindScenarios(
@@ -683,10 +674,7 @@ export class ApplicationModule {
       }
       const scenariosChanged =
         existingRule?.scenarios
-          // TODO: Nodejs mapper error (snake_case to camelCase)
-          // @ts-expect-error: Nodejs mapper error (snake_case to camelCase)
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-          .map((scenario) => scenario.scenario_name)
+          .map((scenario) => scenario.scenarioName)
           .toString() !== scenarios.toString();
       if (existingRule && scenariosChanged) {
         await this.bindScenarios(

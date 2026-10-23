@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, use } from 'chai';
 import { before, describe, it } from 'mocha';
 import chaiAsPromised from 'chai-as-promised';
-import VoximplantApiClient from '@voximplant/apiclient-nodejs';
+import { VoximplantApiClient } from '@voximplant/apiclient-nodejs';
 
 import {
   VOX_CI_CREDENTIALS_FILE_NAME,
@@ -37,7 +37,7 @@ describe('throw error if app or rule does not exist', () => {
     client = new VoximplantApiClient({
       pathToCredentials: VOX_CI_CREDENTIALS_FILE_NAME,
     });
-    await new Promise((resolve) => (client.onReady = () => resolve(1)));
+    await client.ready();
     // Cleanup
     await cleanupPlatform(client);
     await cleanupFileSystem();

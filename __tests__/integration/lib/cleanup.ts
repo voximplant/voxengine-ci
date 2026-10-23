@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 
-import VoximplantApiClient from '@voximplant/apiclient-nodejs';
+import { VoximplantApiClient } from '@voximplant/apiclient-nodejs';
 
 import {
   APPLICATION_NAME,

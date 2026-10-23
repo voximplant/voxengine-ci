@@ -32,7 +32,7 @@ export class VoxScenarioService {
   };
 
   private generateHash = (data: string): string =>
-    createHash('sha256').update(data).digest('hex');
+    createHash('sha256').update(data.replace(/\r\n/g, '\n')).digest('hex');
 
   cleanup = async (): Promise<void> => {
     await this.persistentRepository.unlink();

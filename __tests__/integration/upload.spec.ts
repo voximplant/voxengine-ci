@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 import { expect } from 'chai';
 import { before, describe, it } from 'mocha';
-import VoximplantApiClient from '@voximplant/apiclient-nodejs';
+import { VoximplantApiClient } from '@voximplant/apiclient-nodejs';
 
 import {
   VOX_CI_CREDENTIALS_FILE_NAME,
@@ -35,7 +35,7 @@ describe(`yarn voxengine-ci upload --application-name ${APPLICATION_NAME} \n upl
     client = new VoximplantApiClient({
       pathToCredentials: VOX_CI_CREDENTIALS_FILE_NAME,
     });
-    await new Promise((resolve) => (client.onReady = () => resolve(1)));
+    await client.ready();
     // Cleanup
     await cleanupPlatform(client);
     await cleanupFileSystem();
@@ -134,7 +134,9 @@ describe(`yarn voxengine-ci upload --application-name ${APPLICATION_NAME} \n upl
         withScript: true,
       })
     ).result[0].scenarioScript;
-    const hash = createHash('sha256').update(scenarioScript).digest('hex');
+    const hash = createHash('sha256')
+      .update(scenarioScript.replace(/\r\n/g, '\n'))
+      .digest('hex');
     expect(file).to.equal(
       `{"scenarioId":${scenarioId},"scenarioName":"${FIRST_SCENARIO_NAME}","hash":"${hash}","applicationId":${applicationId}}`,
     );
@@ -157,8 +159,7 @@ describe(`yarn voxengine-ci upload --application-name ${APPLICATION_NAME} \n upl
       })
     ).result[0];
     expect(file).to.equal(
-      // @ts-expect-error: Nodejs mapper error (snake_case to camelCase)
-      `[{"ruleName":"${FIRST_RULE_NAME}","ruleId":${ruleId},"scenarios":[{"scenarioName":"${SECOND_SCENARIO_NAME}","scenarioId":${scenarios[0].scenario_id}},{"scenarioName":"${FIRST_SCENARIO_NAME}","scenarioId":${scenarios[1].scenario_id}}],"rulePattern":"${FIRST_RULE_PATTERN}"}]`,
+      `[{"ruleName":"${FIRST_RULE_NAME}","ruleId":${ruleId},"scenarios":[{"scenarioName":"${SECOND_SCENARIO_NAME}","scenarioId":${scenarios[0].scenarioId}},{"scenarioName":"${FIRST_SCENARIO_NAME}","scenarioId":${scenarios[1].scenarioId}}],"rulePattern":"${FIRST_RULE_PATTERN}"}]`,
     );
   });
 });

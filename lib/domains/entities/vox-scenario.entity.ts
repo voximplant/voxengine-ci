@@ -6,7 +6,10 @@ export class VoxScenario {
 
   constructor(scenarioInfo: ScenarioInfo) {
     this.scenarioName = scenarioInfo.scenarioName;
-    this.scenarioScript = scenarioInfo.scenarioScript ?? '';
+    this.scenarioScript = (scenarioInfo.scenarioScript ?? '').replace(
+      /\r\n/g,
+      '\n',
+    );
   }
 }
 
